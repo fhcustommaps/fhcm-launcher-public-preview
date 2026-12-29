@@ -1,4 +1,17 @@
-# FHCM Community Preview release checklist
+# FHCM Community Preview release checks
+
+## 0.2.2 setup path fix
+
+Library setup now supplies missing launcher and FH2 path settings and handles indented, spaced and case-varied assignments. It preserves unrelated title configuration.
+
+All eight setup cases passed through Setup.ps1 and the compiled Map Tool, including UTF-16 input and source-file preservation. The Rust suite passed 10 tests with the existing owned-garage test skipped. The desktop payload extracted from the installer completed first-run library setup against an owned FH2 source and the failing INI fixture. The source INI and all 26 source-save files matched their original hashes after setup. Game launch was outside this setup test.
+
+| Download | SHA-256 |
+| --- | --- |
+| `FHCM-Community-Preview-0.2.2-x64-setup.exe` | `e3f103933b36dae6763f07a8ea8da747e6f1df769bc4ccc6b7877b7fbbc70212` |
+| `FHCM-Map-Tool-0.2.2-win-x64.zip` | `5f6c3615a65189f977d6cd5ee0d34650db6788a65053dc35c47c108573f4492f` |
+
+## Earlier release checks
 
 - Release the Windows x64 NSIS installer and the separate FHCM Map Tool ZIP with SHA-256 checksums.
 - Test original FH2 start, an imported PCH Drive, all four traffic profiles, both PCH racer modes, selected vehicle, weather and HUD, exit, and personal-save restoration on a clean supported Windows setup.

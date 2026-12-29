@@ -9,3 +9,10 @@
 ## Standalone FHCM Map Tool
 
 The Windows x64 **FHCM Map Tool** is an as-is community preview for the command line. Download its ZIP, extract it, and run `.\fhcm-map.exe --help` in PowerShell. It shares setup, import, and Drive with the desktop app and does not require installing the desktop app or opening a WebView. The PCH documentation includes exact setup, import, and drive commands. [PCH installation guide](https://github.com/fhcustommaps/pch-public-preview/blob/main/docs/INSTALL.md)
+
+
+## Retrying a failed setup
+
+Use Launcher or Map Tool **0.2.2 or later** for the `Profile game path mismatch: launcher/game_folder` setup error. This update writes the required paths even when the Azimuth INI omits a section or uses different whitespace and capitalization.
+
+Close FHCM before installing the update. Select the original FH2 and Azimuth folders, then type a new destination name such as **FHCM Library Retry**. A failed attempt can leave an incomplete destination, and setup preserves existing folders. After setup completes, import the same PCH ZIP. Existing working libraries can keep their current configuration.

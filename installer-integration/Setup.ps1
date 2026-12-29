@@ -60,10 +60,28 @@ foreach($file in Get-ChildItem -LiteralPath $runtimeCopy -Recurse -File -Include
 }
 $ini=Join-Path $runtimeCopy 'data/azimuth.ini'
 $text=[IO.File]::ReadAllText($ini)
-$text=[regex]::Replace($text,'(?m)^game_folder=.*$',('game_folder='+$gameCopy))
-$text=[regex]::Replace($text,'(?m)^folder=.*$',('folder='+$gameCopy))
-$text=[regex]::Replace($text,'(?m)^content=.*$',('content='+$contentCopy))
-if($text -notmatch '(?m)^content='){$text+="`r`n[title-1a96545b]`r`nfolder=$gameCopy`r`ncontent=$contentCopy`r`n"}
+function Set-IniPath([string]$Text,[string]$Section,[string]$Key,[string]$Value){
+ $lines=New-Object 'System.Collections.Generic.List[string]'
+ $inSection=$false;$foundSection=$false;$foundKey=$false
+ $keyPattern='^\s*'+[regex]::Escape($Key)+'\s*='
+ foreach($line in ($Text -split '\r?\n')){
+  if($line -match '^\s*\[([^\]]+)\]'){
+   if($inSection -and -not $foundKey){$lines.Add($Key+'='+$Value)}
+   $inSection=$Matches[1].Trim() -eq $Section
+   $foundKey=$false
+   if($inSection){$foundSection=$true}
+  }
+  if($inSection -and $line -match $keyPattern){
+   $lines.Add($Key+'='+$Value);$foundKey=$true
+  }else{$lines.Add($line)}
+ }
+ if($inSection -and -not $foundKey){$lines.Add($Key+'='+$Value)}
+ if(-not $foundSection){$lines.Add('');$lines.Add('['+$Section+']');$lines.Add($Key+'='+$Value)}
+ return ($lines -join "`r`n").TrimEnd("`r","`n")+"`r`n"
+}
+$text=Set-IniPath $text 'launcher' 'game_folder' $gameCopy
+$text=Set-IniPath $text 'title-1a96545b' 'folder' $gameCopy
+$text=Set-IniPath $text 'title-1a96545b' 'content' $contentCopy
 [IO.File]::WriteAllText($ini,$text,[Text.UTF8Encoding]::new($false))
 # The legacy FH2Patch TLS shim has one fixed absolute LoadLibraryA literal.
 # Relocate only that literal in the copy, with a terminated shorter path.

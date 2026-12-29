@@ -12,7 +12,7 @@ function FirstRunSetup(){
    <p style={{fontSize:12,color:'#a7aab3',lineHeight:1.6}}>Setup uses your locally installed game and Azimuth; neither is included in this installer. Start FH2 in Azimuth once before setup so a personal save exists. Map ZIPs are imported after setup. Use a controller for the first drive.</p>
    {error&&<p role="alert" style={{color:'#ff9eac',whiteSpace:'pre-wrap'}}>{error}</p>}{busy&&<p role="status" style={{color:'#ffbd43'}}>{progress}</p>}
    <button disabled={busy||!form.game||!form.runtime||!form.destination} onClick={finish} style={{marginTop:12,padding:'16px 28px',border:0,fontWeight:800,fontSize:16,color:'#fff',background:busy?'#444':'linear-gradient(100deg,#ffb520,#ff218f)',cursor:busy?'progress':'pointer'}}>{busy?'PREPARING YOUR LIBRARYâ€¦':'CREATE FHCM LIBRARY â€º'}</button>
-   <p style={{fontSize:11,color:'#777d8b',marginTop:25}}>FHCM v0.2.1 Â· Community preview</p>
+   <p style={{fontSize:11,color:'#777d8b',marginTop:25}}>FHCM v0.2.2 Â· Community preview</p>
   </main>
  </div>;
 }

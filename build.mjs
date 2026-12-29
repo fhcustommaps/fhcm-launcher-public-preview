@@ -30,7 +30,7 @@ function Icon({name,...props}){const key=name.split('-').map(s=>s[0].toUpperCase
 window.FHCMDesignSystem_b88bf6={Icon,Switch};
 `;
 let data=read('src/data.js');
-data+=`\nwindow.FHL.maps=window.FHCM_RUNTIME.maps;window.FHL.version='0.2.1-preview';window.FHL.recent=[];window.FHL.presets=window.FHL.presets.map(p=>({...p,cfg:{...p.cfg,map:window.FHCM_RUNTIME.maps.some(m=>m.id===p.cfg.map)?p.cfg.map:window.FHCM_RUNTIME.maps[1]?.id||'fh2'}}));`;
+data+=`\nwindow.FHL.maps=window.FHCM_RUNTIME.maps;window.FHL.version='0.2.2-preview';window.FHL.recent=[];window.FHL.presets=window.FHL.presets.map(p=>({...p,cfg:{...p.cfg,map:window.FHCM_RUNTIME.maps.some(m=>m.id===p.cfg.map)?p.cfg.map:window.FHCM_RUNTIME.maps[1]?.id||'fh2'}}));`;
 data+=`\nif(window.FHCM_RUNTIME.vehicles){const g=window.FHCM_RUNTIME.vehicles;window.FHL.cars=g.cars;window.FHL.garageMap=g.map;window.FHL.presets=window.FHL.presets.map(p=>({...p,cfg:{...p.cfg,car:g.currentCar,paint:'Saved appearance',cls:'Stock',build:'Saved build',drive:g.cars.find(c=>c.id===g.currentCar)?.drive||g.cars[0].drive}}));}`;
 fs.mkdirSync(output,{recursive:true});
 await build({stdin:{contents:pre+data+read('src/ui.jsx')+panels+app+(native?`\n}start().catch(e=>{document.getElementById('root').textContent='FHCM could not start: '+String(e);});`:''),resolveDir:process.cwd(),loader:'jsx'},bundle:true,outfile:output+'/app.js',minify:false});
